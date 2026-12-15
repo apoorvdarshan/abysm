@@ -10,6 +10,7 @@ const entries = [
   "robots.txt",
   "sitemap.xml",
   "styles.css",
+  "visits.js",
 ];
 
 await rm(outputDirectory, { recursive: true, force: true });

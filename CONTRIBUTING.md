@@ -46,7 +46,7 @@ configure RevenueCat, so tests stay offline and can never start a purchase.
 | App (unit + UI tests) | `bash scripts/test-ios.sh` |
 | `scripts/test-ios.sh` (fake `xcrun`) | `python3 -m unittest -v scripts/ci/test_test_ios.py` |
 | Store data and release config | the **Store checks** workflow (see [`store/README.md`](store/README.md)) |
-| Website | `cd web && npm ci && npm audit && npm run build` (Node.js 22+) |
+| Website | `cd web && npm ci && npm audit && npm test && npm run build` (Node.js 22+) |
 | Fuzzing (Linux x86-64) | see [`fuzz/README.md`](fuzz/README.md) |
 
 `scripts/test-ios.sh` creates its own simulator, builds once, runs the unit
