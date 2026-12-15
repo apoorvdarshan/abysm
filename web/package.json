@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test visits.test.mjs"
   },
   "devDependencies": {
     "wrangler": "4.166.0"
