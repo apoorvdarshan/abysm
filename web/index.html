@@ -348,6 +348,8 @@
       <p>The single in-app purchase, “Unlock the Deep,” is processed through <strong>RevenueCat</strong>. RevenueCat is contacted at launch and for purchase or restore operations. It receives an anonymous app-user ID, purchase and entitlement information, and basic technical information needed to provide and validate the unlock. This information is not used for advertising or cross-app tracking. See <a href="https://www.revenuecat.com/privacy-policy/" target="_blank" rel="noopener">RevenueCat’s privacy policy</a> for its processing details.</p>
       <h3>App Store privacy label</h3>
       <p><strong>Purchases</strong> (Purchase History) — not linked to your identity, not used for tracking. That’s the whole label.</p>
+      <h3>This website</h3>
+      <p>The visitor count at the bottom of this page sets no cookies: your browser keeps only the date of its last counted visit (in <code>localStorage</code>), and the counter keeps a running total plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours.</p>
       <p class="legal-contact">Privacy questions: <a href="mailto:ad13dtu@gmail.com">ad13dtu@gmail.com</a> · Developer: <a href="mailto:apoorvdarshan@gmail.com">apoorvdarshan@gmail.com</a></p>
     </div>
   </section>
@@ -388,8 +390,10 @@
   </nav>
   <p class="foot-fine">© 2026 Apoorv Darshan. Open source under the MIT License.</p>
   <p class="foot-fine foot-fine--dim">Made with ☕ and an unreasonable fondness for anglerfish.</p>
+  <p class="foot-fine foot-visits" id="visitCount" hidden></p>
 </footer>
 
 <script src="main.js"></script>
+<script src="visits.js"></script>
 </body>
 </html>
