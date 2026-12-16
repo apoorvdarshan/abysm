@@ -1,7 +1,6 @@
-# Atheris, the libFuzzer engine for Python, for the fuzz targets in fuzz/
-# (.github/workflows/fuzz.yml). It ships Linux x86-64 CPython wheels only and has no
+# Atheris, the libFuzzer engine for Python, for the fuzz targets in fuzz/. It ships Linux x86-64 CPython wheels only and has no
 # dependencies, so this lock lists PyPI's SHA-256 digests of the atheris 3.1.0
-# wheels (CPython 3.12, 3.13 and 3.14). Dependabot keeps it current. Install with
+# wheels (CPython 3.12, 3.13 and 3.14). Install with
 #   python3 -m pip install --require-hashes -r fuzz/requirements.txt
 atheris==3.1.0 \
     --hash=sha256:315a0b5c819852b1ffe1ca72efc389c7724881f2c33e4aacb8c6bcec49bd5011 \

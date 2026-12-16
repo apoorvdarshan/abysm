@@ -87,27 +87,11 @@ What to expect:
   [apoorvdarshan/store-release](https://github.com/apoorvdarshan/store-release), pinned to a release's full
   commit SHA; its Python tooling is installed only from hash-locked requirements.
   Every other GitHub Action is pinned to a full commit SHA too.
-- Dependabot keeps dependencies current and opens security updates. Secret
-  scanning and push protection are enabled.
-- CodeQL scans Swift, Python, JavaScript, and the workflows. OpenSSF Scorecard
-  runs weekly and on every push to `main`.
-- The release tooling's tests live in store-release with the tooling. ABYSM
-  also fuzzes, with Atheris, the store-release code its releases run at the
+- Secret scanning and push protection are enabled.
+- The release tooling's tests live in store-release with the tooling. Use Atheris
+  locally to fuzz the store-release code its releases run at the
   pinned commit, bound to its own config: the release switches and stage gates,
   the release notes, the log redaction and the config loader (`fuzz/`).
-
-## Solo-maintainer workflow
-
-ABYSM is maintained by Apoorv Darshan alone. The `Protect main` ruleset blocks
-force pushes to `main` and deletion of `main`. Changes may land through pull
-requests or direct pushes, and no second person's approval is required, because
-there is no second maintainer to give it.
-
-Scorecard's `Code-Review` and `Branch-Protection` recommendations for
-independent reviewers are accepted exceptions for this solo project, and their
-alerts are dismissed with that reason. They do not excuse dependency
-vulnerabilities or problems in the code, which are fixed. These exceptions will
-be revisited if the project gains another maintainer.
 
 ## Disclosure
 

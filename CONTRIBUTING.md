@@ -2,7 +2,7 @@
 
 Thanks for helping with ABYSM. The game is a Swift + SpriteKit app for iPhone
 and iPad, with a small static website in `web/` and Python release tooling in
-`scripts/`. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+`scripts/`.
 
 ## Reporting bugs and requesting features
 
@@ -22,10 +22,9 @@ in the issue.
 2. Create a branch: `git checkout -b fix/short-description`.
 3. Make your change, with tests (see [Tests](#tests)).
 4. Run the checks for the parts you touched (see below).
-5. Open a pull request against `main` and fill in the template.
+5. Open a pull request against `main`.
 
-Keep each pull request to one topic. CI must pass before a pull request is
-merged.
+Keep each pull request to one topic. Describe how you tested the change.
 
 ## Building the app
 
@@ -51,7 +50,7 @@ configure RevenueCat, so tests stay offline and can never start a purchase.
 
 `scripts/test-ios.sh` creates its own simulator, builds once, runs the unit
 tests and then the UI tests, and deletes the simulator afterwards. It fails if
-either suite runs no tests. CI runs the same script, plus CodeQL and the fuzzers.
+either suite runs no tests. Run **iOS tests** manually or as part of a release.
 
 ## Tests
 

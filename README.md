@@ -15,11 +15,6 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2bb673?style=flat-square" /></a>
 </p>
 
-<p align="center">
-  <a href="https://www.bestpractices.dev/projects/15505"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/15505/badge" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/abysm"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/apoorvdarshan/abysm/badge" /></a>
-</p>
-
 ---
 
 **ABYSM** is a calm, free-swim deep-sea exploration game. Sink from the sunlit surface all the way down to the bottom of the ocean — the 10,935 m **Challenger Deep** — meeting the real creatures that live at each depth along the way.
@@ -114,9 +109,9 @@ Builds the Debug app once for a simulator it creates (and deletes afterwards), r
 - **AbysmTests** (unit): the creature and landmark catalog, zone boundaries and water colour, the free dive vs. the 1,000 m gate, saving and Continue, the paywall's state machine, controls and the depth read-out, VoiceOver behaviour of hidden buttons, diver physics limits, and localization coverage.
 - **AbysmUITests** (UI, on the real SpriteKit screens): the title menu, the sound setting across launches, starting a dive, swimming and rising, pause → resume → main menu → Continue, resuming a saved depth, and the "Unlock the Deep" gate (shown, restore checked, dismissed — never bought).
 
-Test runs are offline: in Debug simulator builds launched by XCTest (or with `--ui-testing`), RevenueCat is never configured, so no network, account or purchase is involved. Release and device builds are unaffected. The **iOS tests** workflow runs both suites on GitHub's `xcode-27` runner for pull requests and pushes to `main` that touch the app, its tests or its project.
+Test runs are offline: in Debug simulator builds launched by XCTest (or with `--ui-testing`), RevenueCat is never configured, so no network, account or purchase is involved. Release and device builds are unaffected. The **iOS tests** workflow runs both suites on GitHub's `xcode-27` runner on demand and before release tag builds.
 
-CodeQL analyzes the Swift app, the Python CI tests and fuzz targets, the website and the workflows. The release tooling runs from [apoorvdarshan/store-release](https://github.com/apoorvdarshan/store-release), which tests and analyzes it. The store-release code ABYSM's releases run (release switches and stage gates, release notes, log redaction and the config loader) is fuzzed with Atheris at the pinned commit, against ABYSM's own config (see [`fuzz/`](fuzz/README.md)).
+The release tooling runs from [apoorvdarshan/store-release](https://github.com/apoorvdarshan/store-release), which tests and analyzes it. You can fuzz the pinned release code (release switches and stage gates, release notes, log redaction and the config loader) locally with Atheris against ABYSM's own config (see [`fuzz/`](fuzz/README.md)).
 
 ### Releases
 
@@ -152,7 +147,7 @@ App Store privacy label: **Purchases** (Purchase History) — not linked to your
 
 ## 🤝 Contributing
 
-Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and submit changes, and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and submit changes. Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## 📜 License
 

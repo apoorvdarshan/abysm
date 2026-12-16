@@ -3,28 +3,12 @@ name: Test script checks
 # scripts/test-ios.sh shuts the simulator down, and confirms it is shut down, between
 # the unit and UI tests: tested against a fake xcrun (no simulator, no app build). These
 # tests ran in store-checks.yml from scripts/store until the store tooling moved to
-# store-release; they now live in scripts/ci/test_test_ios.py. A newer push to a pull
-# request cancels its older run; pushes to main and manual runs are never cancelled.
+# store-release; they now live in scripts/ci/test_test_ios.py.
 on:
-  pull_request:
-    paths:
-      - 'scripts/test-ios.sh'
-      - 'scripts/ci/test_test_ios.py'
-      - '.github/workflows/test-ios-script.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/test-ios.sh'
-      - 'scripts/ci/test_test_ios.py'
-      - '.github/workflows/test-ios-script.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: test-ios-script-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test-ios-script:

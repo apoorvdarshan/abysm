@@ -35,13 +35,7 @@ Any libFuzzer flag works, for example `-runs=100000` or `-artifact_prefix=out/`.
 A failing input is saved as `crash-<sha1>`; replay it with
 `python3 -I fuzz/<target>_fuzz.py crash-<sha1>`.
 
-[`fuzz.yml`](../.github/workflows/fuzz.yml) runs every target for 60 seconds on
-pull requests and pushes to `main` that touch `fuzz/`, the config, the release
-notes, the Xcode project or the store-release pin, for 10 minutes each in a
-weekly run, and for the seconds you ask for in a manual run. It is advisory, not
-a required check. Failing inputs are kept as a workflow artifact for 14 days.
-
-When Dependabot moves the store-release pin, these targets run against the new
-commit in that pull request. A target that fails at startup with an assertion
+When updating the store-release pin, run these targets against the new
+commit. A target that fails at startup with an assertion
 about a switch, bound or gate job means store-release changed something these
 properties describe: update the target together with the pin.

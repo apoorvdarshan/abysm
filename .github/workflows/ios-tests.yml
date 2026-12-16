@@ -3,40 +3,14 @@ name: iOS tests
 # Unit (AbysmTests) and UI (AbysmUITests) tests on an iOS Simulator. Debug
 # simulator builds only: nothing is signed, archived or uploaded. The app is
 # built once; the unit tests run, the app is stopped, and the UI tests then start
-# from a cold launch (scripts/test-ios.sh). Runs only when the app, its tests,
-# its project or this workflow change; release tags call it from ios-release.yml
-# before anything is built for the App Store.
+# from a cold launch (scripts/test-ios.sh).
+# Release tags call this workflow before the App Store build.
 on:
-  pull_request:
-    paths:
-      - 'Abysm/**'
-      - 'AbysmTests/**'
-      - 'AbysmUITests/**'
-      - 'Abysm.xcodeproj/**'
-      - 'Abysm.storekit'
-      - 'scripts/test-ios.sh'
-      - '.github/workflows/ios-tests.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'Abysm/**'
-      - 'AbysmTests/**'
-      - 'AbysmUITests/**'
-      - 'Abysm.xcodeproj/**'
-      - 'Abysm.storekit'
-      - 'scripts/test-ios.sh'
-      - '.github/workflows/ios-tests.yml'
   workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
-
-# A newer push to a pull request cancels its older run. Pushes to main, manual
-# runs and release callers each get their own group and are never cancelled.
-concurrency:
-  group: ios-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ios-tests:

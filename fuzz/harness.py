@@ -3,7 +3,7 @@
 The targets fuzz the apoorvdarshan/store-release code ABYSM's release workflows
 run, at the commit they pin (fuzz/store_release_pin.py). Importing this module puts
 that checkout on sys.path: STORE_RELEASE_DIR when set, otherwise .store-release/ at
-the repository root (fuzz.yml checks it out there). It never imports store_release
+the repository root. It never imports store_release
 itself; each target imports it inside atheris.instrument_imports(), so the package
 is instrumented for coverage.
 """

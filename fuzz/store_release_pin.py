@@ -9,7 +9,7 @@
 
 The fuzz targets test the store-release code a release would run, so they use the
 commit every `uses: apoorvdarshan/store-release/...@<sha>` line in
-.github/workflows/ names; when Dependabot moves the pin, they follow. It fails when
+.github/workflows/ names; when the pin changes, they follow. It fails when
 there is no such line, when a line is not pinned to a full commit SHA, or when the
 lines disagree. --fetch reads the public repository anonymously and checks the
 fetched commit before it returns.
