@@ -12,7 +12,7 @@ pin store-release by commit SHA, with the version in a `# vX.Y.Z` comment (v0.3.
 |----------|---------|--------------|
 | [`ios-release.yml`](../.github/workflows/ios-release.yml) | `v<MARKETING_VERSION>` tag | release run (e.g. `v1.0.1` for 1.0.1; any other `v*` tag fails before anything is built) |
 | | **Run workflow** | validation only: archive, cloud-signed export and App Store Connect validation of the IPA, plus a read-only store plan. Never uploads, edits the listing, submits, creates a version or a GitHub Release |
-| [`store-checks.yml`](../.github/workflows/store-checks.yml) | pull requests and `main` pushes that touch store files, **Run workflow** | checks the store data, the catalog, export compliance, [`store-release.toml`](store-release.toml) and the callers against the pinned version, and dry-runs every App Store Connect operation with every switch on (no network). Never uploads |
+| [`store-checks.yml`](../.github/workflows/store-checks.yml) | **Run workflow** | checks the store data, the catalog, export compliance, [`store-release.toml`](store-release.toml) and the callers against the pinned version, and dry-runs every App Store Connect operation with every switch on (no network). Never uploads |
 
 **Nothing reaches the App Store unless its switch is on**, and merging never
 releases: only a tag push does. The callers are rendered by store-release

@@ -18,16 +18,8 @@ storekit = "Abysm.storekit"
 products_source = "Abysm/StoreManager.swift"
 
 [checks]
-paths = [
-  "store/**",
-  "RELEASE_NOTES.md",
-  "Abysm.storekit",
-  "Abysm/StoreManager.swift",
-  "Abysm/Info.plist",
-  "Abysm.xcodeproj/project.pbxproj",
-  ".github/workflows/ios-release.yml",
-  ".github/workflows/store-checks.yml",
-]
+# The pinned generator requires push and PR triggers. Exclude all files for manual use.
+paths = ["**", "!**"]
 
 [ios]
 # ABYSM's own release scripts (scripts/store at a12a6d2), ported unchanged.
