@@ -4,50 +4,66 @@
 
 <h1 align="center">ABYSM</h1>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/abysm-dive-the-deep-sea/id6783505799"><strong>Download on the App Store</strong></a> ·
-  <a href="https://abysm.apoorvdarshan.com/">Explore the website</a> ·
-  <a href="#build-and-run">Run in Xcode</a>
-</p>
-
-Swim from a sunlit reef to **Challenger Deep**, 10,935 metres below the surface. ABYSM is a quiet pixel-art game for iPhone and iPad (iOS 17+). There’s no timer, combat or checklist. Linger beside a manatee, follow the glow of a lanternfish or race back up and breach the surface.
-
-**The first 1,000 m are free.** Explore the Sunlight and Twilight zones and meet 35 creatures. A one-time purchase, **Unlock the Deep**, opens the remaining three zones and 40 more creatures. No ads or subscriptions.
+<p align="center"><em>A dive to the bottom of the sea.</em></p>
 
 <p align="center">
-  <img src="store/metadata/screenshots/ios/iphone/01-iphone-sunlight-zone-marketing.png" alt="ABYSM App Store screenshot of the Sunlight Zone" width="48%" />
-  <img src="store/metadata/screenshots/ios/iphone/03-iphone-midnight-zone-titanic-marketing.png" alt="ABYSM App Store screenshot of the Titanic in the Midnight Zone" width="48%" />
+  <img alt="Platform" src="https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS-0a1a3a?style=flat-square" />
+  <img alt="iOS" src="https://img.shields.io/badge/iOS-17%2B-1b6ea8?style=flat-square" />
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-5-orange?style=flat-square" />
+  <img alt="Engine" src="https://img.shields.io/badge/SpriteKit-2d9bb0?style=flat-square" />
+  <img alt="Languages" src="https://img.shields.io/badge/languages-16-2bb673?style=flat-square" />
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2bb673?style=flat-square" /></a>
 </p>
 
-## Your first dive
+---
 
-Choose **New Game** and drag the bottom-left joystick down. Once you pass 200 m, try switching the headlamp off for a moment. With headphones on, listen for the change in the ambient sound as you descend. Choose **Continue** on the title screen to return to a saved dive.
+**ABYSM** is a calm, free-swim deep-sea exploration game. Sink from the sunlit surface all the way down to the bottom of the ocean — the 10,935 m **Challenger Deep** — meeting the real creatures that live at each depth along the way.
 
-The four buttons at the bottom right mirror the face buttons on a controller. Hold either speed button while steering, then release it to slow down.
+No goals. No timers. No combat. Just you, a headlamp, and the slow weightless drift into the dark.
 
-| Action | Touch | Controller |
-|---|---|---|
-| Swim | Joystick | Left stick or D-pad |
-| Rise to the surface | Top of diamond | Y |
-| Toggle headlamp below 200 m | Bottom of diamond | A |
-| Boost | Left (`>>`) | X or right shoulder |
-| Turbo | Right (`>>>`) | B or right trigger |
-| Pause | Top left | Menu |
-| Mute | Top right | L1 |
+> Put on headphones, turn the lights down, and descend.
 
-## Field guide
+## 🌊 The descent
 
-The dive follows five ocean zones. Each of the **75 creatures** has a short fact, and there are **eight landmarks** to find. Here’s one stop in each zone:
+The ocean is built to scale, from the warm shallows to the crushing trench floor. Each zone gets darker, colder, and stranger than the last.
 
-| Zone | Depth | Look for |
-|---|---:|---|
-| Sunlight | 0–200 m | Manatee at 3 m |
-| Twilight | 200–1,000 m | Lanternfish at 500 m |
-| Midnight | 1,000–4,000 m | RMS Titanic at 3,800 m |
-| Abyss | 4,000–6,000 m | Fangtooth at 4,700 m |
-| Hadal | 6,000–10,935 m | Hadal snailfish at 8,336 m |
+| Zone | Depth | What it feels like |
+|------|-------|--------------------|
+| ☀️ Sunlight Zone | 0 – 200 m | Warm, bright, full of life |
+| 🌫️ Twilight Zone | 200 – 1,000 m | Fading blue gloom, lit by living glow |
+| 🌑 Midnight Zone | 1,000 – 4,000 m | Eternal black, near-freezing |
+| 🕳️ The Abyss | 4,000 – 6,000 m | Pitch-black plains, immense pressure |
+| ⚫ Hadal Zone | 6,000 – 10,935 m | The deepest trenches — barely alive |
 
-[Browse the creature catalog](Abysm/Creatures.swift) or look for the USS Johnston at 6,241 m on the way to the trench floor.
+## ✨ Features
+
+- **75 real sea creatures** placed at their true depths, each with a one-line fact — from the manatee in the shallows to the anglerfish, giant squid, and the hadal snailfish at the very bottom.
+- **8 real ocean landmarks** to find on the way down, including the **RMS Titanic** (3,800 m), the **USS Johnston** (6,241 m), and the **Challenger Deep** (10,935 m).
+- **A living headlamp** that carves a glowing circle out of the darkening deep.
+- **Breach the surface** like a dolphin, then sink back into the blue.
+- Original **pixel art**, procedurally generated **ambient audio**, and gentle **haptics**.
+- Full **game-controller** support, or a simple on-screen joystick.
+- Playable in **16 languages**.
+
+## 🎮 Controls
+
+**Touch**
+
+- Bottom-left **joystick** to swim.
+- Bottom-right action diamond — **▲ rise to surface · ▼ headlamp · ◀ boost · ▶ turbo**.
+- Top-left **pause**, top-right **mute**.
+
+**Game controller**
+
+| Input | Action |
+|-------|--------|
+| Left stick / D-pad | Swim |
+| A | Toggle headlamp |
+| B | Turbo |
+| X | Boost |
+| Y | Rise to surface |
+| Menu | Pause |
+| L1 | Mute |
 
 ## 🌍 Languages
 
@@ -57,20 +73,14 @@ All text lives in a single `Localizable.xcstrings` String Catalog. Latin-script 
 
 ## 🛠️ Built with
 
-- **Swift 5** + **SpriteKit** — the whole game is a handful of `SKScene`s and nodes.
+- **Swift** + **SpriteKit** — the whole game is a handful of `SKScene`s and nodes.
 - **GameController** — MFi / Xbox / PlayStation controller support.
 - **AVFoundation** — looping, depth-mixed generated ambience.
 - **Core Haptics** — controller + device rumble for key moments.
 - **String Catalogs** — 16-language localization.
 - Procedural pixel textures and dithered depth gradients, no giant pre-baked art.
 
-## Build and run
-
-```sh
-git clone https://github.com/apoorvdarshan/abysm.git
-cd abysm
-open Abysm.xcodeproj
-```
+## 🚀 Build & run
 
 1. Open `Abysm.xcodeproj` in Xcode 27.1 or newer (for iPhone Duo's reserved-region APIs).
 2. Select the **Abysm** scheme.
@@ -78,16 +88,12 @@ open Abysm.xcodeproj
 
 The only dependency is the **RevenueCat** Swift package (`purchases-ios-spm`), which Xcode resolves automatically via Swift Package Manager on first open — no manual setup.
 
-<details>
-<summary>Website, testing and release instructions</summary>
-
 ### Website
 
 The static landing page in `web/` is hosted on Cloudflare Workers. With Wrangler authenticated, build and deploy it from the repository root:
 
 ```sh
 cd web
-npm ci
 npm run build
 npx wrangler deploy
 ```
@@ -116,9 +122,7 @@ git tag -a v1.0.1 -m "ABYSM 1.0.1"
 git push origin v1.0.1
 ```
 
-The tag runs the tests, then the **iOS Release** workflow, which uploads, updates the listing or submits for review only for the switches you turned on (check the current settings before tagging), and finally creates the GitHub Release (notes from a matching `RELEASE_NOTES.md` section, otherwise generated). Any other `v*` tag fails without releasing anything. With a listing, What's New, screenshot or review switch on, the version (e.g. 1.0.1) must exist in App Store Connect: leave `IOS_CREATE_VERSION` enabled to have the tag run create a missing one, or create it there before tagging. A read-only preflight checks it before anything is built. **Run workflow** on iOS Release only validates a signed build with App Store Connect. See [`store/README.md`](store/README.md) for the switches, secrets, listing metadata and screenshots.
-
-</details>
+The tag runs the tests, then the **iOS Release** workflow, which uploads, updates the listing or submits for review only for the switches you turned on (all off by default), and finally creates the GitHub Release (notes from a matching `RELEASE_NOTES.md` section, otherwise generated). Any other `v*` tag fails without releasing anything. With a listing, What's New, screenshot or review switch on, the version (e.g. 1.0.1) must exist in App Store Connect: turn on `IOS_CREATE_VERSION` to have the tag run create a missing one, or create it there before tagging. A read-only preflight checks it before anything is built. **Run workflow** on iOS Release only validates a signed build with App Store Connect. See [`store/README.md`](store/README.md) for the switches, secrets, listing metadata and screenshots.
 
 ## 🔗 Links & support
 
